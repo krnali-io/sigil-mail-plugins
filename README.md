@@ -6,7 +6,7 @@ One read-only plugin for Proton Mail Bridge, Gmail and Outlook. Choose a mailbox
 
 **Preview for macOS and Linux.** Only INBOX reads are exposed. A local MCP client can search headers, open a selected message, preview a selected attachment or request a briefing. Sending, marking as read, moving and deleting are unavailable. This package provides local stdio MCP. Hosted clients requiring HTTPS need their own authenticated transport.
 
-[Download the preview](https://github.com/krnali-io/sigil-mail-plugins/releases/tag/v0.1.0) · [Architecture and permissions](docs/architecture.md) · [Security and limitations](SECURITY.md) · [Sigil gateway](https://www.krnali.io/sigil/jit/install/)
+[Download the preview](https://github.com/krnali-io/sigil-mail-plugins/releases/tag/v0.1.0) · [How it works](docs/architecture.md) · [Security and limitations](SECURITY.md) · [Sigil gateway](https://www.krnali.io/sigil/jit/install/)
 
 ## Quick start
 
@@ -86,7 +86,7 @@ uv run --frozen python -m unittest discover -v
 uv build --wheel
 ```
 
-Tests use synthetic data, a local TLS IMAP peer, simulated Gmail and Graph APIs, simulated model endpoints and a real MCP client. Dashboard integration tests use SIGIL_DASHBOARD_FIXTURES when provided. See [the test notes](docs/architecture.md#verification).
+Tests use synthetic data, a local TLS IMAP peer, simulated Gmail and Graph APIs, simulated model endpoints and a real MCP client. Dashboard integration tests use SIGIL_DASHBOARD_FIXTURES when provided. See [the test notes](docs/reference.md#verification).
 
 ## License
 
