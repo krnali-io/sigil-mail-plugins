@@ -1,10 +1,12 @@
 # Sigil Mail
 
-> What came in overnight and what do I need to deal with?
+> What’s in my inbox that I still need to deal with?
 
-I wanted my AI agent to brief me on my inbox and leave unread emails unread.
+I want my AI agent to read all the emails in my inbox, including the ones I’ve already opened.
 
-Sigil Mail gives your agent **read-only access to Proton Mail, Gmail and Outlook**. You choose what it can read, from subject lines to attachments. It can’t send, move or delete mail.
+Sigil Mail gives your agent **read-only access to Proton Mail, Gmail and Outlook**. It can’t send, move or delete mail.
+
+**Connect it to your local model, your Grokbot or your ChatGPT Dot. Your call.**
 
 [Install](#install) · [Connect your inbox](docs/setup.md) · [How it works](docs/architecture.md)
 
@@ -14,13 +16,12 @@ Sigil Mail gives your agent **read-only access to Proton Mail, Gmail and Outlook
 
 Run the [v0.1.0 preview](https://github.com/krnali-io/sigil-mail-plugins/releases/tag/v0.1.0) on **macOS or Linux**.
 
-| If you use | Connect via |
+| What you use | How to connect |
 | --- | --- |
-| Claude Desktop or another agent that runs local MCP tools | [`sigil-mail stdio`](docs/setup.md#local-mcp-client) |
-| A local model | Ollama or a local OpenAI-compatible server |
-| A hosted model | Claude, OpenAI, OpenRouter or Grok with your own API key |
-
-**Using ChatGPT?** If your client asks for an MCP URL, you’ll need a separate authenticated HTTPS service. This plugin runs locally over stdio.
+| Your local model | Choose Ollama or a local OpenAI-compatible server in [Model connection](docs/setup.md#built-in-terminal-client). |
+| Grokbot or another agent that can run local MCP tools | [Run `sigil-mail stdio`](docs/setup.md#local-mcp-client). |
+| ChatGPT Dot or any bot that needs an MCP URL | Connect it to a [separate authenticated HTTPS endpoint](docs/setup.md#hosted-agents). |
+| Grok, Claude, OpenAI or OpenRouter via API | [Connect your API key](docs/setup.md#built-in-terminal-client) in the dashboard. |
 
 ## Install
 
@@ -39,6 +40,6 @@ If your shell can’t find `sigil-mail`, run `uv tool update-shell`, reopen your
 
 Start with [Proton Mail](docs/setup.md#proton-mail), [Gmail](docs/setup.md#gmail) or [Outlook](docs/setup.md#outlook). You can approve each read or allow reads for a session.
 
-For a [daily briefing](docs/architecture.md), schedule the request in your agent. Keep the mail session running and the machine awake.
+For **read and unread emails**, choose **Message text** and turn off **Unread messages only**. Searches covering both go back up to seven days. [Daily briefings](docs/reference.md#read-tools) return up to ten emails at a time.
 
 [Technical reference](docs/reference.md) · [Security](SECURITY.md) · [Apache 2.0](LICENSE)

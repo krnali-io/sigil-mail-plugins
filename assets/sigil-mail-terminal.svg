@@ -19,7 +19,7 @@
 <text x="426" y="225" fill="#ffa448">Purpose</text><text x="541" y="225" fill="#a8d5f7">Read your inbox through Sigil.</text>
 <text x="426" y="273" fill="#ffa448">Providers</text><text x="541" y="273" fill="#a8d5f7">Proton Mail Bridge, Gmail, Outlook</text>
 <text x="426" y="297" fill="#ffa448">Access</text><text x="541" y="297" fill="#a8d5f7">Read-only INBOX via MCP</text>
-<text x="426" y="321" fill="#ffa448">Search</text><text x="541" y="321" fill="#a8d5f7">Sender, subject and unread mail</text>
+<text x="426" y="321" fill="#ffa448">Search</text><text x="541" y="321" fill="#a8d5f7">Read and unread emails</text>
 <text x="426" y="345" fill="#ffa448">Read</text><text x="541" y="345" fill="#a8d5f7">Message text and attachment previews</text>
 <text x="426" y="393" fill="#ffa448">Control</text><text x="541" y="393" fill="#a8d5f7">Review each read or allow a session</text>
 <text x="426" y="417" fill="#ffa448">Evidence</text><text x="541" y="417" fill="#a8d5f7">Signed receipts for verified reads</text>

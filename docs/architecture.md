@@ -14,7 +14,9 @@ flowchart LR
 | Summarise emails | Message text | Headers and up to 6,000 characters per email |
 | Check an invoice | Text and attachments | Message text and previews of supported files up to 8 MiB |
 
-For a **daily briefing**, choose **Message text** and clear **Unread messages only**. Schedule it in your agent and leave the mail session running.
+To cover **read and unread mail**, choose **Message text** or **Text and attachments** and turn off **Unread messages only**. Opening an email through Sigil leaves its read status unchanged.
+
+Schedule a **daily briefing** in your agent. Keep the machine awake and the mail session running. [Search and briefing limits](reference.md#read-tools) apply.
 
 You can approve each read or allow reads for a session. Changing models leaves those permissions intact.
 
