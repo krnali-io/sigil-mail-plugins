@@ -27,14 +27,16 @@ Run the [v0.1.0 preview](https://github.com/krnali-io/sigil-mail-plugins/release
 
 ## Install
 
-You’ll need Git, [uv](https://docs.astral.sh/uv/) and [crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane).
+Sigil Mail requires [Sigil Read-Only 0.3.0](https://www.krnali.io/sigil/jit/install/). The second command below installs its runtime and dashboard locally. You don’t need a separate gateway or Kubernetes.
+
+Already have the Sigil installer? [Add the Mail plugin to your existing setup](docs/reference.md#existing-sigil-installations).
+
+For a local install, you’ll need Git, [uv](https://docs.astral.sh/uv/) and [crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane).
 
 ```sh
 uv tool install --python 3.12 'git+https://github.com/krnali-io/sigil-mail-plugins.git@v0.1.0'
 sigil-mail install-runtime
 ```
-
-This installs the plugin, Sigil Read-Only 0.3.0 and the local dashboard. You don’t need Kubernetes.
 
 If your shell can’t find `sigil-mail`, run `uv tool update-shell`, reopen your terminal and repeat the second command.
 

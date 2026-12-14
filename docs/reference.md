@@ -40,11 +40,14 @@ Other provider IDs are `openai`, `openrouter` and `grok`. Removing a saved key l
 
 ## Existing Sigil installations
 
-If you use the [Sigil installer](https://www.krnali.io/sigil/jit/install/), download the [release wheel and SHA256SUMS](https://github.com/krnali-io/sigil-mail-plugins/releases/tag/v0.1.0). Set `WHEEL` to its path and `SHA256` to the published checksum.
+If you have the [Sigil Read-Only 0.3.0 installer](https://www.krnali.io/sigil/jit/install/), download the [release wheel and SHA256SUMS](https://github.com/krnali-io/sigil-mail-plugins/releases/tag/v0.1.0). Set `WHEEL` to its path and `SHA256` to the published checksum.
 
 ```sh
 ./sigil plugins install mail --wheel "$WHEEL" --sha256 "$SHA256"
+sigil-mail install-runtime
 ```
+
+The second command checks the local runtime and installs it if missing. [Set up your mailbox](setup.md#1-pick-one-mailbox) before pairing the gateway.
 
 ### Paired gateway
 
