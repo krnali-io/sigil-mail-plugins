@@ -1,43 +1,88 @@
 # Sigil Mail reference
 
-[How it works](architecture.md) · [Setup](../README.md#quick-start)
+[Install](../README.md#install) · [First read](setup.md) · [Permissions](architecture.md)
 
-## Connections
+## Multiple mailboxes
 
-The dashboard signs mailbox permissions through Sigil Read-Only. A manager on the same machine receives them over a private Unix socket. It stores hosted model keys in the system keychain. Each mailbox has its own running operator. The MCP client receives verified results and signed receipts through the local requester.
-
-Proton Mail Bridge runs alongside the operator. The connector pins the Bridge TLS certificate, opens INBOX with `EXAMINE` and uses `BODY.PEEK` to preserve unread flags. Gmail and Outlook use read-only OAuth access through their provider APIs.
-
-## Briefings
-
-A daily briefing requires access to read and unread messages. Schedule requests in the client. A running operator is required. Proton tracks new messages using an encrypted local checkpoint and a seven-day maximum lookback. Gmail and Outlook return a recent snapshot of up to ten messages and can repeat earlier results.
-
-## Tools and limits
-
-- **mail_search_headers** accepts sender, subject, days, unread_only, limit and offset. A dated search spans one to seven UTC calendar days. Zero days requires unread_only. OAuth searches have a bounded page scan. Narrow a large search.
-- **mail_read_message** returns up to 6,000 characters for a ten-minute handle. Mailbox membership and unread restrictions are rechecked. Concurrent clients can still change flags.
-- **mail_read_attachment** takes a handle and a one-based attachment_index. Text, PDF, Office Open XML, PNG and JPEG have bounded previews up to 8 MiB decoded. Image-only PDFs need separate OCR. The built-in model host sends structured text rather than image pixels. Unsupported or very large messages can fail.
-- **mail_daily_briefing** returns at most ten messages. Treat headers, text, filenames and documents as untrusted content.
-
-## Paired and standalone operation
-
-The local dashboard starts a paired manager. Each managed read checks the provider, signed account ID, scope, validity interval and current enablement. A permissions change or disablement invalidates old sessions. Restarting the manager also invalidates sessions. Close a running operator with Ctrl-C to release its in-memory credentials. An in-flight operation may already have reached the provider.
-
-An existing gateway can instead run beside `sigil-mail manage --account ~/.sigil-mail-proton --gateway-id YOUR_INSTALLATION --gateway-key /trusted/signing.pub.pem`. Set SIGIL_MAIL_SOCKET in the gateway process to the printed gateway.sock path and SIGIL_MAIL_OPERATOR to the designated operator. Only that authenticated operator can manage the plugin. Run both services under the same trusted OS user with an owner-only socket and directory. Keep the socket off the network. A stock Kubernetes deployment needs explicit integration to share the private socket with the manager.
-
-When the gateway is separate, export a signed profile and run the following with the independently verified public key and installation ID. Verify the displayed settings before typing APPLY.
+Use one folder per account. To add Gmail, stop the dashboard and run both commands.
 
 ```sh
-sigil-mail --home ~/.sigil-mail-proton serve --policy sigil-proton.json \
+sigil-mail --home ~/.sigil-mail-work init --provider gmail --client-id YOUR_GOOGLE_CLIENT_ID
+sigil-mail dashboard --account ~/.sigil-mail --account ~/.sigil-mail-work
+```
+
+Save permissions and start a fresh session per mailbox. For the second inbox use `sigil-mail --home ~/.sigil-mail-work serve --managed` and MCP arguments `["--home", "/absolute/path/to/.sigil-mail-work", "stdio"]`.
+
+## Read tools
+
+| Tool | Limits |
+| --- | --- |
+| `mail_search_headers` | Filter by sender, subject or unread status. Search 1–7 UTC calendar days. Use `days=0` only with `unread_only=true`. Page with `limit` and `offset`. |
+| `mail_read_message` | Use the search result handle within 10 minutes. Sigil rechecks inbox and unread status. Up to 6,000 characters. |
+| `mail_read_attachment` | Pass the handle and `attachment_index`, starting at 1. Supports text, PDF, Office Open XML, PNG and JPEG up to 8 MiB decoded. Scanned PDFs need separate OCR. |
+| `mail_daily_briefing` | Up to 10 messages. Requires message text and access to read and unread mail. |
+
+Proton tracks new messages using an encrypted local checkpoint and looks back up to seven days. Gmail and Outlook return a recent snapshot, so messages can repeat. Narrow large searches if you hit the provider scan limit.
+
+## Models
+
+The built-in client makes up to six tool calls per question. It shares extracted text only. Local models use loopback with no hosted fallback.
+
+Linked mailboxes share one model. Hosted keys use macOS Keychain or Linux Secret Service. Verification may need permission to list models.
+
+```sh
+sigil-mail connect --provider claude
+sigil-mail status --provider claude
+sigil-mail disconnect --provider claude
+```
+
+Other provider IDs are `openai`, `openrouter` and `grok`. Removing a saved key leaves it valid at the provider.
+
+## Existing Sigil installations
+
+If you use the [Sigil installer](https://www.krnali.io/sigil/jit/install/), download the [release wheel and SHA256SUMS](https://github.com/krnali-io/sigil-mail-plugins/releases/tag/v0.1.0). Set `WHEEL` to its path and `SHA256` to the published checksum.
+
+```sh
+./sigil plugins install mail --wheel "$WHEEL" --sha256 "$SHA256"
+```
+
+### Paired gateway
+
+The local dashboard starts the manager for you. To pair an existing gateway, run the manager under the same OS user as the gateway.
+
+```sh
+sigil-mail manage --account ~/.sigil-mail \
+  --gateway-id YOUR_INSTALLATION --gateway-key /trusted/signing.pub.pem
+```
+
+In the gateway environment, set `SIGIL_MAIL_SOCKET` to the printed socket path and `SIGIL_MAIL_OPERATOR` to the authorised operator. Keep the directory and socket owner-only. Kubernetes deployments must explicitly share the socket.
+
+Sigil checks the signed account, provider, permissions, expiry and plugin status on each managed read. Changing permissions, disabling the plugin or restarting the manager invalidates the session. A request already in progress may finish.
+
+### Separate gateway
+
+Export a signed profile. Verify the public key and installation ID independently, then check the displayed permissions before typing `APPLY`.
+
+```sh
+sigil-mail serve --policy sigil-proton.json \
   --gateway-key /trusted/signing.pub.pem --gateway-id YOUR_INSTALLATION
 ```
 
-Exported profiles remain usable until expiry. The gateway cannot revoke a standalone session remotely. A trusted local operator can also start standalone per-read mode with `serve`, opt into attachments with `--attachments`, or select session reads with `--session-reads`. Local flags cannot widen a signed profile. For standalone inference pass `ask --config sigil-model.json` with settings such as `{"provider":"ollama","model":"qwen3.5:latest"}`.
+The gateway cannot revoke an exported profile remotely. It stays valid until expiry. Stop the local session with **Ctrl-C**.
 
-## Model connections
+Without a signed profile, `sigil-mail serve` asks you to review each read. Use `--attachments` or `--session-reads` only for standalone sessions. These flags can’t expand a signed profile.
 
-Model tools use a bounded six-call budget. Ollama checks the installed tag against the local inventory. The compatible local option allows only loopback. Hosted adapters use the [Claude API](https://platform.claude.com/docs/en/api/http/models), [OpenRouter](https://openrouter.ai/docs/guides/features/tool-calling), [xAI](https://docs.x.ai/docs/guides/function-calling) or OpenAI. No automatic fallback sends local prompts to a hosted API.
+For standalone inference, run `sigil-mail ask --config sigil-model.json` with settings such as `{"provider":"ollama","model":"qwen3.5:latest"}`.
 
 ## Verification
 
-Run the README tests. The optional SIGIL_CLIENT path enables independent receipt verification. SIGIL_DASHBOARD_FIXTURES points to a private browser-test directory with gateway.pub.pem and headers, session, unread, gmail and outlook JSON downloads for the synthetic mail-0123456789abcdef account. Never supply production exports.
+Run these commands from a source checkout.
+
+```sh
+uv sync --frozen --python 3.12
+uv run --frozen sigil-mail install-runtime
+uv run --frozen python -m unittest discover -v
+uv build --wheel
+```
+
+Tests use synthetic mail, a local TLS IMAP server, simulated provider APIs and a real MCP client. Set `SIGIL_CLIENT` for independent receipt checks. Dashboard tests use `SIGIL_DASHBOARD_FIXTURES` with `gateway.pub.pem` and the headers, session, unread, gmail and outlook JSON exports for synthetic account `mail-0123456789abcdef`. Never use production exports.
