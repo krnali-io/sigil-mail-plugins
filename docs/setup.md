@@ -48,9 +48,11 @@ sigil-mail dashboard --account ~/.sigil-mail
 
 Open the printed URL in your browser. Sign in as `operator` with the temporary password shown there.
 
-Under **Setup → Plugins**, enable **Sigil Mail** and select your mailbox. Choose **Message text** and turn off **Unread messages only**. This includes emails you’ve already opened. Choose **Text and attachments** if you also want file previews.
+Under **Setup → Plugins**, enable **Sigil Mail** and select the inbox your agent can access.
 
-For the first test, select **Review each read**. Choose an expiry and click **Save permissions**.
+For read and unread mail, choose **Message text** and turn off **Unread messages only**. Choose **Text and attachments** if you also want file previews.
+
+For the first test, select **Review each read**. Set an expiry and click **Save permissions**. Sigil enforces these settings whichever model you choose.
 
 ## 3. Start the session
 

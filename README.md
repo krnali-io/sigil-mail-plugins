@@ -1,12 +1,14 @@
 # Sigil Mail
 
-> What’s in my inbox that I still need to deal with?
+I want to give AI access to my email, on my terms.
 
-I want to connect my email to AI and decide what it can read.
+**You choose the AI. Sigil enforces the permissions.**
 
-Sigil Mail gives your agent **read-only access to Proton Mail, Gmail and Outlook**. It can’t send, move or delete mail.
+You decide which inbox your agent can access, what it can read and when it needs your approval. Sigil checks each request and signs a receipt for every completed read.
 
-**Connect it to your local model, your Grokbot or your ChatGPT Dot. Your call.**
+Sigil Mail is a **read-only plugin for Proton Mail, Gmail and Outlook**. It can’t send, move or delete mail.
+
+Connect it to your local model, your Grokbot or your [ChatGPT Dot](docs/setup.md#hosted-agents). Your call.
 
 [Install](#install) · [Connect your inbox](docs/setup.md) · [How it works](docs/architecture.md)
 
