@@ -1,10 +1,12 @@
 # Sigil Mail
 
+![Sigil Mail from krnali labs. Read-only MCP access to Proton Mail Bridge, Gmail and Outlook with signed receipts and local or hosted models.](assets/sigil-mail-terminal.png)
+
 One read-only plugin for Proton Mail Bridge, Gmail and Outlook. Choose a mailbox and its permissions independently of the model. The same model settings can serve several mailboxes. The operator uses the Sigil Read-Only 0.3.0 runtime for approvals and signed receipts.
 
 **Preview for macOS and Linux.** Only INBOX reads are exposed. A local MCP client can search headers, open a selected message, preview a selected attachment or request a briefing. Sending, marking as read, moving and deleting are unavailable. This package provides local stdio MCP. Hosted clients requiring HTTPS need their own authenticated transport.
 
-[Architecture and permissions](docs/architecture.md) · [Security and limitations](SECURITY.md) · [Sigil gateway](https://www.krnali.io/sigil/jit/install/) · [Original Proton-only plugin](https://github.com/krnali-io/sigil-proton-mail-plugin)
+[Download the preview](https://github.com/krnali-io/sigil-mail-plugins/releases/tag/v0.1.0) · [Architecture and permissions](docs/architecture.md) · [Security and limitations](SECURITY.md) · [Sigil gateway](https://www.krnali.io/sigil/jit/install/)
 
 ## Quick start
 
