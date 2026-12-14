@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sigil-mail-plugins"
+version = "0.1.0"
+description = "Read-only Proton Mail, Gmail and Outlook tools for the Sigil Read-Only runtime and MCP clients"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "httpx>=0.28,<1",
+  "cryptography>=44",
+  "mcp>=1.30,<2",
+  "pypdf>=6.10,<9",
+  "google-auth-oauthlib>=1.2,<2",
+  "msal>=1.32,<2",
+  "keyring>=25,<27",
+]
+
+[project.scripts]
+sigil-mail = "sigil_mail.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sigil_mail"]
