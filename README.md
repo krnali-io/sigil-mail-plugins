@@ -2,7 +2,7 @@
 
 > What’s in my inbox that I still need to deal with?
 
-I want my AI agent to read all the emails in my inbox, including the ones I’ve already opened.
+I want to connect my email to AI and decide what it can read.
 
 Sigil Mail gives your agent **read-only access to Proton Mail, Gmail and Outlook**. It can’t send, move or delete mail.
 
